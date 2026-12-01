@@ -45,6 +45,7 @@ O projeto já aponta para o banco da equipe em `public/js/config.js`. Para criar
    ```
 2. **Lugares:** rode `supabase/seed.sql` (18 lugares reais de Belo Horizonte — veja *Os lugares* abaixo).
 3. **Dados de demonstração (opcional):** `supabase/demo/dados-demo.sql` cria pessoas fictícias, Turma, Pulsos, Sala e um Chama aberto, para o app não ficar vazio na apresentação. Pode rodar de novo para renovar os Pulsos, que expiram em 2 horas. Para apagar: `supabase/demo/remover-demo.sql`.
+   Para uma demonstração mais rica, `supabase/demo/noite-demo.sql` simula uma **noite de sexta inteira** (~4h30 até o momento em que roda): 20 pessoas circulando entre os lugares com seus "tô aqui", 55 Pulsos contando a história de cada lugar (happy hour que enche e esvazia, show que lota, balada que só pega fogo tarde), confirmações e reações de quem estava lá, conversas em 7 Salas com respostas "oficiais" de gestores fictícios, 4 Turmas, 4 Chamas (dois encerrados e dois abertos, com votos de convidados) e notificações com o horário em que aconteceram. Pode rodar de novo para refazer a noite a partir de agora; `remover-demo.sql` apaga tudo.
 4. **Chaves:** copie a URL e a *publishable key* do projeto para `public/js/config.js`. Essa chave pode ficar no front-end: quem protege os dados são as políticas de RLS.
 5. **Autenticação:** em *Authentication → URL Configuration*, coloque o endereço do site publicado em **Site URL** e em **Redirect URLs**, para os links de confirmação de e-mail e de nova senha voltarem para o app.
 
@@ -88,7 +89,7 @@ public/                 o app (é o que vai para o ar)
 supabase/
 ├── migrations/         estrutura, regras de negócio, views, segurança, storage e catálogos
 ├── seed.sql            os 18 lugares reais de Belo Horizonte (OpenStreetMap)
-└── demo/               dados fictícios para testes e apresentação
+└── demo/               dados fictícios para testes e apresentação (inclui uma noite simulada)
 
 docs/                   documentação do projeto
 prototipo/              a demo original em HTML, que deu origem ao app
